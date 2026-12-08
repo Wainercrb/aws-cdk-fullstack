@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/dist
+**/generated
+.nx
+.git
+.aws
+.docker
+.local-aws-*
+.local
+.env
+.env.*
+generated
+cdk.out
+README.md
+*.tsbuildinfo

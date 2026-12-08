@@ -1,0 +1,39 @@
+{
+  "name": "aws-cdk-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "nx dev frontend",
+    "build": "nx run-many -t build --projects=frontend,backend",
+    "cdk": "node --env-file=.env node_modules/aws-cdk/bin/cdk",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  },
+  "overrides": {
+    "effect": "3.22.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "aws-cdk": "2.1149.0",
+    "aws-cdk-lib": "2.278.0",
+    "constructs": "^10.4.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "nx": "24.1.1",
+    "prisma": "7.10.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  },
+  "nx": {
+    "includedScripts": []
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

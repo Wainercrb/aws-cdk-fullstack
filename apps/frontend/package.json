@@ -1,0 +1,27 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "nx": {
+    "targets": {
+      "build": {
+        "cache": true,
+        "outputs": ["{projectRoot}/.next"],
+        "inputs": ["default", "^default", { "env": "NEXT_STANDALONE" }, { "env": "NEXT_PUBLIC_API_ORIGIN" }]
+      },
+      "dev": { "cache": false, "continuous": true },
+      "start": { "cache": false, "continuous": true }
+    }
+  }
+}

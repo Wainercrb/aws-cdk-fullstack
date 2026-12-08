@@ -1,0 +1,28 @@
+{
+  "name": "infrastructure",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "lint": "eslint ." },
+  "nx": {
+    "implicitDependencies": ["frontend", "backend"],
+    "targets": {
+      "deploy": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "options": {
+          "cwd": "{workspaceRoot}",
+          "command": "node --env-file=.env node_modules/aws-cdk/bin/cdk deploy --all"
+        }
+      },
+      "synth": {
+        "executor": "nx:run-commands",
+        "cache": false,
+        "options": {
+          "cwd": "{workspaceRoot}",
+          "command": "node --env-file=.env node_modules/aws-cdk/bin/cdk synth --all"
+        }
+      }
+    }
+  }
+}

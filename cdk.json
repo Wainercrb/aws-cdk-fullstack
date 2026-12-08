@@ -1,0 +1,4 @@
+{
+  "app": "node --import tsx apps/infrastructure/app.ts",
+  "output": "cdk.out"
+}

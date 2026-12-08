@@ -1,0 +1,23 @@
+{
+  "name": "@pending/database",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/src/index.d.ts", "import": "./dist/src/index.js" }
+  },
+  "scripts": {
+    "build": "prisma generate --config ../../prisma.config.ts && tsc -p tsconfig.json",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "^8.16.3"
+  },
+  "nx": {
+    "targets": {
+      "build": { "cache": true, "outputs": ["{projectRoot}/dist", "{projectRoot}/generated"] }
+    }
+  }
+}
